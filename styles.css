@@ -32,12 +32,27 @@ body.page {
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--text);
-  background-color: #06080e;
+  /* Studio wall + mood-board swatches (coral, gold, teal, ink) */
+  background-color: #12100e;
   background-image:
-    radial-gradient(ellipse 100% 90% at 15% -20%, rgba(110, 231, 255, 0.14), transparent 52%),
-    radial-gradient(ellipse 70% 60% at 95% 25%, rgba(167, 139, 250, 0.12), transparent 48%),
-    radial-gradient(ellipse 55% 45% at 40% 105%, rgba(56, 189, 248, 0.08), transparent 55%),
-    linear-gradient(165deg, #0a0d14 0%, #06080e 38%, #0b0e16 100%);
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 36%,
+      rgba(232, 165, 152, 0.09) 36%,
+      rgba(232, 165, 152, 0.09) 37.2%,
+      rgba(212, 168, 83, 0.06) 37.2%,
+      rgba(212, 168, 83, 0.06) 38.5%,
+      rgba(45, 106, 110, 0.08) 38.5%,
+      rgba(45, 106, 110, 0.08) 39.8%,
+      transparent 39.8%
+    ),
+    radial-gradient(ellipse 85% 70% at 92% 8%, rgba(212, 168, 83, 0.11), transparent 52%),
+    radial-gradient(ellipse 65% 60% at 6% 88%, rgba(232, 165, 152, 0.1), transparent 50%),
+    radial-gradient(ellipse 55% 50% at 72% 72%, rgba(45, 106, 110, 0.12), transparent 55%),
+    radial-gradient(ellipse 70% 55% at 38% 18%, rgba(184, 169, 217, 0.07), transparent 48%),
+    radial-gradient(ellipse 90% 45% at 50% -5%, rgba(245, 236, 224, 0.05), transparent 55%),
+    linear-gradient(168deg, #161412 0%, #0f0e0c 42%, #12100e 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -45,47 +60,90 @@ body.page {
 body.page::before {
   content: "";
   position: fixed;
-  inset: -10%;
+  inset: -12%;
   z-index: -2;
   background:
-    radial-gradient(circle at 30% 40%, rgba(110, 231, 255, 0.09) 0%, transparent 42%),
-    radial-gradient(circle at 70% 60%, rgba(167, 139, 250, 0.08) 0%, transparent 40%),
+    radial-gradient(
+      ellipse 45% 40% at 22% 38%,
+      rgba(232, 165, 152, 0.14) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 38% 36% at 78% 28%,
+      rgba(212, 168, 83, 0.11) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 42% 44% at 68% 76%,
+      rgba(45, 106, 110, 0.13) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 35% 38% at 42% 82%,
+      rgba(184, 169, 217, 0.09) 0%,
+      transparent 58%
+    ),
     conic-gradient(
-      from 210deg at 50% 50%,
-      rgba(56, 189, 248, 0.06),
-      transparent,
-      rgba(167, 139, 250, 0.05),
-      transparent,
-      rgba(110, 231, 255, 0.05),
+      from 140deg at 50% 50%,
+      rgba(245, 236, 224, 0.04),
+      transparent 28%,
+      rgba(232, 165, 152, 0.03),
+      transparent 55%,
+      rgba(212, 168, 83, 0.025),
+      transparent 78%,
+      rgba(45, 106, 110, 0.03),
       transparent
     );
-  opacity: 0.95;
-  animation: bg-aurora 22s ease-in-out infinite alternate;
+  opacity: 0.92;
+  animation: bg-studio-drift 32s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
+/* Baseline grid + column hints like layout software; paper grain */
 body.page::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 0%, transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 0%, transparent 72%);
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 11px,
+      rgba(245, 236, 224, 0.035) 11px,
+      rgba(245, 236, 224, 0.035) 12px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(8% - 1px),
+      rgba(245, 236, 224, 0.055) 8%,
+      rgba(245, 236, 224, 0.055) calc(8% + 1px),
+      transparent calc(8% + 1px),
+      transparent calc(92% - 1px),
+      rgba(245, 236, 224, 0.055) 92%,
+      rgba(245, 236, 224, 0.055) calc(92% + 1px),
+      transparent calc(92% + 1px),
+      transparent 100%
+    );
+  background-size:
+    200px 200px,
+    100% 12px,
+    100% 100%;
+  mask-image: radial-gradient(ellipse 88% 80% at 50% 38%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 80% at 50% 38%, #000 0%, transparent 75%);
   pointer-events: none;
 }
 
-@keyframes bg-aurora {
+@keyframes bg-studio-drift {
   0% {
     transform: translate(0, 0) rotate(0deg) scale(1);
-    opacity: 0.88;
+    opacity: 0.85;
   }
   100% {
-    transform: translate(2%, 1%) rotate(6deg) scale(1.06);
-    opacity: 1;
+    transform: translate(1.5%, -1%) rotate(-4deg) scale(1.05);
+    opacity: 0.98;
   }
 }
 
@@ -388,8 +446,9 @@ a:hover {
   height: min(55vw, 480px);
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--accent) 22%, transparent) 0%,
-    transparent 65%
+    rgba(232, 165, 152, 0.14) 0%,
+    rgba(212, 168, 83, 0.06) 38%,
+    transparent 68%
   );
   pointer-events: none;
 }
