@@ -148,16 +148,30 @@ a:hover {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
   color: var(--text);
   text-decoration: none;
+  white-space: nowrap;
 }
 .logo:hover {
   color: var(--accent);
   text-decoration: none;
+}
+.logo:hover .logo-brand-accent {
+  color: var(--accent);
+}
+.logo-brand {
+  color: var(--text);
+}
+.logo-brand-accent {
+  color: var(--accent);
+  transition: color 0.2s;
 }
 
 .site-nav {
